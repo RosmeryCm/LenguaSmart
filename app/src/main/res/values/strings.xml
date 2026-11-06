@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">LenguaSmart</string>
+    <string name="titulo_unidades">Unidades de aprendizaje</string>
+    <string name="detalle_titulo">Detalle de la unidad</string>
+    <string name="titulo_progreso">Mi progreso</string>
+    <string name="hint_unidad_completada">Escribe la unidad practicada</string>
+    <string name="pregunta_dificultad">¿Cómo fue la práctica?</string>
+    <string name="dificultad_facil">Fácil</string>
+    <string name="dificultad_media">Regular</string>
+    <string name="dificultad_dificil">Difícil</string>
+    <string name="check_repetir">Volver a practicar esta unidad</string>
+    <string name="btn_guardar_progreso">Guardar progreso</string>
+</resources>
