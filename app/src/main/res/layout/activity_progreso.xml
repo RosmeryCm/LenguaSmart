@@ -63,6 +63,27 @@
             android:layout_height="wrap_content"
             android:text="@string/btn_guardar_progreso"/>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mi historial de aprendizaje"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/tvHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Todavía no tienes registros."
+            android:textSize="15sp"
+            android:padding="12dp"/>
+
     </LinearLayout>
+
 </ScrollView>
+
+
+
 

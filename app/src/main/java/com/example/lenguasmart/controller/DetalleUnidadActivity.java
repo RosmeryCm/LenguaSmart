@@ -25,10 +25,7 @@ public class DetalleUnidadActivity extends AppCompatActivity {
         tvDescripcion.setText(getIntent().getStringExtra("descripcion"));
         tvNivel.setText(getIntent().getStringExtra("nivel"));
 
-        tvCantidad.setText(
-                "Cantidad de palabras: " +
-                        getIntent().getIntExtra("cantidad", 0)
-        );
+        tvCantidad.setText("Cantidad de palabras: " + getIntent().getIntExtra("cantidad", 0));
     }
 }
 

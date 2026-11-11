@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -13,19 +12,7 @@
         android:theme="@style/Theme.LenguaSmart">
 
         <activity
-            android:name=".controller.DetalleUnidadActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".controller.ListaUnidadesActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".controller.ProgresoActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".MainActivity"
+            android:name=".controller.InicioActivity"
             android:exported="true">
 
             <intent-filter>
@@ -35,7 +22,29 @@
 
         </activity>
 
+        <activity
+            android:name=".controller.RegistroActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.SeleccionIdiomaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.ListaUnidadesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.DetalleUnidadActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".controller.ProgresoActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
+
+
 
