@@ -1,7 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LenguaSmart</string>
+
     <string name="titulo_unidades">Unidades de aprendizaje</string>
     <string name="detalle_titulo">Detalle de la unidad</string>
+
     <string name="titulo_progreso">Mi progreso</string>
     <string name="hint_unidad_completada">Escribe la unidad practicada</string>
     <string name="pregunta_dificultad">¿Cómo fue la práctica?</string>
@@ -10,4 +13,21 @@
     <string name="dificultad_dificil">Difícil</string>
     <string name="check_repetir">Volver a practicar esta unidad</string>
     <string name="btn_guardar_progreso">Guardar progreso</string>
+
+    <string name="titulo_idioma">Configura tu aprendizaje</string>
+    <string name="elegir_idioma">Selecciona un idioma:</string>
+    <string name="elegir_nivel">Selecciona tu nivel:</string>
+    <string name="nivel_principiante">Principiante</string>
+    <string name="nivel_intermedio">Intermedio</string>
+    <string name="nivel_avanzado">Avanzado</string>
+    <string name="meta_diaria">Establecer una meta diaria</string>
+    <string name="practicar_pronunciacion">Practicar pronunciación</string>
+    <string name="boton_continuar">Continuar</string>
+
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="aceptar_terminos">Acepto los términos y condiciones</string>
+    <string name="boton_registrar">Registrarme</string>
 </resources>
