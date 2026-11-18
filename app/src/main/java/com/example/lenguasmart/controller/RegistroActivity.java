@@ -10,8 +10,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.lenguasmart.R;
-import com.example.lenguasmart.model.Usuario;
-import com.example.lenguasmart.model.UsuarioPreferencias;
+import com.example.lenguasmart.database.LenguaSmartDatabase;
+import com.example.lenguasmart.repository.UsuarioRepository;
 
 public class RegistroActivity extends AppCompatActivity {
 
@@ -19,21 +19,24 @@ public class RegistroActivity extends AppCompatActivity {
     private EditText etCorreo;
     private EditText etContrasena;
     private CheckBox checkTerminos;
-    private UsuarioPreferencias preferencias;
+    private Button btnRegistrar;
+
+    private UsuarioRepository usuarioRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro);
 
-        preferencias = new UsuarioPreferencias(this);
-
         etNombre = findViewById(R.id.etNombre);
         etCorreo = findViewById(R.id.etCorreo);
         etContrasena = findViewById(R.id.etContrasena);
         checkTerminos = findViewById(R.id.checkTerminos);
+        btnRegistrar = findViewById(R.id.btnRegistrar);
 
-        Button btnRegistrar = findViewById(R.id.btnRegistrar);
+        usuarioRepository = new UsuarioRepository(
+                LenguaSmartDatabase.getDatabase(this).usuarioDao()
+        );
 
         btnRegistrar.setOnClickListener(v -> registrarUsuario());
     }
@@ -41,7 +44,8 @@ public class RegistroActivity extends AppCompatActivity {
     private void registrarUsuario() {
 
         String nombre = etNombre.getText().toString().trim();
-        String correo = etCorreo.getText().toString().trim();
+        String correo = etCorreo.getText().toString()
+                .trim().toLowerCase();
         String contrasena = etContrasena.getText().toString();
 
         if (nombre.isEmpty()) {
@@ -71,17 +75,25 @@ public class RegistroActivity extends AppCompatActivity {
             return;
         }
 
-        Usuario usuario = new Usuario(nombre, correo);
+        btnRegistrar.setEnabled(false);
 
-        preferencias.guardarUsuario(usuario);
+        usuarioRepository.registrarUsuario(
+                nombre,
+                correo,
+                (exitoso, mensaje) -> {
 
-        Toast.makeText(this,
-                "¡Registro completado correctamente!",
-                Toast.LENGTH_LONG).show();
+                    btnRegistrar.setEnabled(true);
 
+                    Toast.makeText(
+                            RegistroActivity.this,
+                            mensaje,
+                            Toast.LENGTH_LONG
+                    ).show();
 
-        finish();
+                    if (exitoso) {
+                        finish();
+                    }
+                }
+        );
     }
 }
-
-

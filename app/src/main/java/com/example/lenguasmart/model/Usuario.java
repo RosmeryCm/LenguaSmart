@@ -7,13 +7,15 @@ public class Usuario {
 
     public Usuario(String nombre, String correo) {
         this.nombre = nombre;
-        this.correo = nombre;
-    }
-    public String getNombre(){
-        return nombre;
-    }
-    public String getCorreo(){
-        return correo;
+        this.correo = correo;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
 }
+
