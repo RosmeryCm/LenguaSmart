@@ -15,22 +15,26 @@ import java.util.List;
 
 public class UnidadAdapter extends RecyclerView.Adapter<UnidadAdapter.UnidadViewHolder> {
 
-    private List<Unidad> listaUnidades;
-    private OnUnidadClickListener listener;
+    private final List<Unidad> listaUnidades;
+    private final OnUnidadClickListener listener;
 
     public interface OnUnidadClickListener {
         void onUnidadClick(Unidad unidad);
     }
 
-    public UnidadAdapter(List<Unidad> listaUnidades,
-                         OnUnidadClickListener listener) {
+    public UnidadAdapter(
+            List<Unidad> listaUnidades,
+            OnUnidadClickListener listener) {
+
         this.listaUnidades = listaUnidades;
         this.listener = listener;
     }
 
     @NonNull
     @Override
-    public UnidadViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public UnidadViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent,
+            int viewType) {
 
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_unidad, parent, false);
@@ -39,7 +43,9 @@ public class UnidadAdapter extends RecyclerView.Adapter<UnidadAdapter.UnidadView
     }
 
     @Override
-    public void onBindViewHolder(@NonNull UnidadViewHolder holder, int position) {
+    public void onBindViewHolder(
+            @NonNull UnidadViewHolder holder,
+            int position) {
 
         Unidad unidad = listaUnidades.get(position);
 
@@ -59,7 +65,8 @@ public class UnidadAdapter extends RecyclerView.Adapter<UnidadAdapter.UnidadView
         return listaUnidades.size();
     }
 
-    public static class UnidadViewHolder extends RecyclerView.ViewHolder {
+    public static class UnidadViewHolder
+            extends RecyclerView.ViewHolder {
 
         TextView txtTitulo;
         TextView txtIdioma;

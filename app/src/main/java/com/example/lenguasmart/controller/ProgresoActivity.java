@@ -1,5 +1,6 @@
 package com.example.lenguasmart.controller;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -12,8 +13,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.lenguasmart.R;
-import com.example.lenguasmart.model.Progreso;
-import com.example.lenguasmart.model.ProgresoPreferencias;
+import com.example.lenguasmart.database.LenguaSmartDatabase;
+import com.example.lenguasmart.database.ProgresoEntity;
+import com.example.lenguasmart.repository.ProgresoRepository;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -26,26 +28,53 @@ public class ProgresoActivity extends AppCompatActivity {
     private RadioGroup rgDificultad;
     private CheckBox checkRepetir;
     private TextView tvHistorial;
+    private Button btnGuardarProgreso;
 
-    private ProgresoPreferencias almacenamiento;
+    private ProgresoRepository progresoRepository;
+
+    private int usuarioId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_progreso);
 
-        almacenamiento = new ProgresoPreferencias(this);
-
         etUnidad = findViewById(R.id.etUnidad);
         rgDificultad = findViewById(R.id.rgDificultad);
         checkRepetir = findViewById(R.id.checkRepetir);
         tvHistorial = findViewById(R.id.tvHistorial);
+        btnGuardarProgreso = findViewById(R.id.btnGuardarProgreso);
 
-        Button btnGuardar = findViewById(R.id.btnGuardarProgreso);
+        SharedPreferences sesion = getSharedPreferences(
+                "LenguaSmartSesion",
+                MODE_PRIVATE
+        );
+
+        long idGuardado = sesion.getLong("usuario_id", -1);
+
+        if (idGuardado <= 0 || idGuardado > Integer.MAX_VALUE) {
+
+            Toast.makeText(
+                    this,
+                    "Debes registrarte para guardar tu progreso",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            finish();
+            return;
+        }
+
+        usuarioId = (int) idGuardado;
+
+        progresoRepository = new ProgresoRepository(
+                LenguaSmartDatabase.getDatabase(this).progresoDao()
+        );
 
         mostrarHistorial();
 
-        btnGuardar.setOnClickListener(v -> guardarProgreso());
+        btnGuardarProgreso.setOnClickListener(
+                v -> guardarProgreso()
+        );
     }
 
     private void guardarProgreso() {
@@ -61,9 +90,13 @@ public class ProgresoActivity extends AppCompatActivity {
         int idSeleccionado = rgDificultad.getCheckedRadioButtonId();
 
         if (idSeleccionado == -1) {
-            Toast.makeText(this,
+
+            Toast.makeText(
+                    this,
                     "Selecciona una dificultad",
-                    Toast.LENGTH_SHORT).show();
+                    Toast.LENGTH_SHORT
+            ).show();
+
             return;
         }
 
@@ -78,57 +111,97 @@ public class ProgresoActivity extends AppCompatActivity {
                 Locale.getDefault()
         ).format(new Date());
 
-        Progreso progreso = new Progreso(
+        ProgresoEntity progreso = new ProgresoEntity(
+                usuarioId,
                 unidad,
                 dificultad,
                 repetir,
                 fecha
         );
 
-        almacenamiento.guardar(progreso);
+        btnGuardarProgreso.setEnabled(false);
 
-        Toast.makeText(this,
-                "Progreso guardado correctamente",
-                Toast.LENGTH_SHORT).show();
+        progresoRepository.guardar(
+                progreso,
+                (exitoso, mensaje) -> {
 
-        etUnidad.setText("");
-        rgDificultad.clearCheck();
-        checkRepetir.setChecked(false);
+                    btnGuardarProgreso.setEnabled(true);
 
-        mostrarHistorial();
+                    Toast.makeText(
+                            ProgresoActivity.this,
+                            mensaje,
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    if (exitoso) {
+
+                        etUnidad.setText("");
+                        rgDificultad.clearCheck();
+                        checkRepetir.setChecked(false);
+
+                        mostrarHistorial();
+                    }
+                }
+        );
     }
 
     private void mostrarHistorial() {
 
-        List<Progreso> registros =
-                almacenamiento.obtenerRegistros();
+        progresoRepository.obtenerPorUsuario(
+                usuarioId,
+                registros -> {
 
-        if (registros.isEmpty()) {
-            tvHistorial.setText(
-                    "Todavía no tienes registros."
-            );
-            return;
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (registros == null) {
+
+                        tvHistorial.setText(
+                                "No se pudo cargar el historial."
+                        );
+
+                        return;
+                    }
+
+                    if (registros.isEmpty()) {
+
+                        tvHistorial.setText(
+                                "Todavía no tienes registros."
+                        );
+
+                        return;
+                    }
+
+                    StringBuilder historial = new StringBuilder();
+
+                    for (ProgresoEntity p : registros) {
+
+                        historial.append("Unidad: ")
+                                .append(p.getUnidad())
+                                .append("\nDificultad: ")
+                                .append(p.getDificultad())
+                                .append("\nNecesita repetir: ")
+                                .append(
+                                        p.isNecesitaRepetir()
+                                                ? "Sí" : "No"
+                                )
+                                .append("\nFecha: ")
+                                .append(p.getFecha())
+                                .append("\n\n");
+                    }
+
+                    tvHistorial.setText(historial.toString());
+                }
+        );
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (progresoRepository != null) {
+            progresoRepository.cerrar();
         }
-
-        StringBuilder historial = new StringBuilder();
-
-        for (int i = registros.size() - 1; i >= 0; i--) {
-
-            Progreso p = registros.get(i);
-
-            historial.append("Unidad: ")
-                    .append(p.getUnidad())
-                    .append("\nDificultad: ")
-                    .append(p.getDificultad())
-                    .append("\nNecesita repetir: ")
-                    .append(p.isNecesitaRepetir() ? "Sí" : "No")
-                    .append("\nFecha: ")
-                    .append(p.getFecha())
-                    .append("\n\n");
-        }
-
-        tvHistorial.setText(historial.toString());
     }
 }
-
-

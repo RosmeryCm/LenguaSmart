@@ -20,12 +20,19 @@ public class DetalleUnidadActivity extends AppCompatActivity {
         TextView tvNivel = findViewById(R.id.tvDetalleNivel);
         TextView tvCantidad = findViewById(R.id.tvDetalleCantidad);
 
-        tvTitulo.setText(getIntent().getStringExtra("titulo"));
-        tvIdioma.setText(getIntent().getStringExtra("idioma"));
-        tvDescripcion.setText(getIntent().getStringExtra("descripcion"));
-        tvNivel.setText(getIntent().getStringExtra("nivel"));
+        String titulo = getIntent().getStringExtra("titulo");
+        String idioma = getIntent().getStringExtra("idioma");
+        String descripcion = getIntent().getStringExtra("descripcion");
+        String nivel = getIntent().getStringExtra("nivel");
 
-        tvCantidad.setText("Cantidad de palabras: " + getIntent().getIntExtra("cantidad", 0));
+        int cantidad = getIntent().getIntExtra("cantidad", 0);
+
+        tvTitulo.setText(titulo != null ? titulo : "Unidad");
+        tvIdioma.setText(idioma != null ? idioma : "No especificado");
+        tvDescripcion.setText(
+                descripcion != null ? descripcion : "Sin descripción"
+        );
+        tvNivel.setText(nivel != null ? nivel : "No especificado");
+        tvCantidad.setText("Cantidad de palabras: " + cantidad);
     }
 }
-

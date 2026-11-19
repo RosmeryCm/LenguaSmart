@@ -2,6 +2,7 @@ package com.example.lenguasmart.controller;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -12,6 +13,8 @@ import com.example.lenguasmart.model.DatosEjemplo;
 import com.example.lenguasmart.model.Unidad;
 import com.example.lenguasmart.view.UnidadAdapter;
 
+import java.util.List;
+
 public class ListaUnidadesActivity extends AppCompatActivity {
 
     @Override
@@ -21,10 +24,24 @@ public class ListaUnidadesActivity extends AppCompatActivity {
 
         RecyclerView rvUnidades = findViewById(R.id.rvUnidades);
 
-        rvUnidades.setLayoutManager(new LinearLayoutManager(this));
+        rvUnidades.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        List<Unidad> unidades =
+                DatosEjemplo.obtenerUnidades();
+
+        if (unidades == null || unidades.isEmpty()) {
+            Toast.makeText(
+                    this,
+                    "No hay unidades disponibles",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
 
         UnidadAdapter adapter = new UnidadAdapter(
-                DatosEjemplo.obtenerUnidades(),
+                unidades,
                 unidad -> {
 
                     Intent intent = new Intent(
@@ -36,7 +53,10 @@ public class ListaUnidadesActivity extends AppCompatActivity {
                     intent.putExtra("idioma", unidad.getIdioma());
                     intent.putExtra("descripcion", unidad.getDescripcion());
                     intent.putExtra("nivel", unidad.getNivel());
-                    intent.putExtra("cantidad", unidad.getCantidadPalabras());
+                    intent.putExtra(
+                            "cantidad",
+                            unidad.getCantidadPalabras()
+                    );
 
                     startActivity(intent);
                 }

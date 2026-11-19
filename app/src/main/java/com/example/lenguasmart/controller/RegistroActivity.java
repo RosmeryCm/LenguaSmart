@@ -1,5 +1,7 @@
 package com.example.lenguasmart.controller;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -44,8 +46,10 @@ public class RegistroActivity extends AppCompatActivity {
     private void registrarUsuario() {
 
         String nombre = etNombre.getText().toString().trim();
+
         String correo = etCorreo.getText().toString()
                 .trim().toLowerCase();
+
         String contrasena = etContrasena.getText().toString();
 
         if (nombre.isEmpty()) {
@@ -69,18 +73,20 @@ public class RegistroActivity extends AppCompatActivity {
         }
 
         if (!checkTerminos.isChecked()) {
-            Toast.makeText(this,
+            Toast.makeText(
+                    this,
                     "Debes aceptar los términos",
-                    Toast.LENGTH_SHORT).show();
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
         btnRegistrar.setEnabled(false);
 
-        usuarioRepository.registrarUsuario(
+        usuarioRepository.registrarUsuarioConId(
                 nombre,
                 correo,
-                (exitoso, mensaje) -> {
+                (exitoso, mensaje, usuarioId) -> {
 
                     btnRegistrar.setEnabled(true);
 
@@ -91,9 +97,31 @@ public class RegistroActivity extends AppCompatActivity {
                     ).show();
 
                     if (exitoso) {
+
+                        SharedPreferences sesion =
+                                getSharedPreferences(
+                                        "LenguaSmartSesion",
+                                        MODE_PRIVATE
+                                );
+
+                        sesion.edit()
+                                .putLong("usuario_id", usuarioId)
+                                .putString("usuario_nombre", nombre)
+                                .putString("usuario_correo", correo)
+                                .apply();
+
                         finish();
                     }
                 }
         );
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (usuarioRepository != null) {
+            usuarioRepository.cerrar();
+        }
     }
 }
