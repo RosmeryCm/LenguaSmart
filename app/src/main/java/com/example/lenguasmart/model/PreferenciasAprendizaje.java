@@ -1,4 +1,3 @@
-
 package com.example.lenguasmart.model;
 
 import android.content.Context;
@@ -6,7 +5,7 @@ import android.content.SharedPreferences;
 
 public class PreferenciasAprendizaje {
 
-    private static final String ARCHIVO = "PreferenciasLenguaSmart";
+    private static final String ARCHIVO = "LenguaSmartPreferencias";
 
     private final SharedPreferences preferencias;
 
@@ -46,6 +45,8 @@ public class PreferenciasAprendizaje {
     public boolean obtenerPronunciacion() {
         return preferencias.getBoolean("pronunciacion", false);
     }
+
+    public void eliminarPreferencias() {
+        preferencias.edit().clear().apply();
+    }
 }
-
-
