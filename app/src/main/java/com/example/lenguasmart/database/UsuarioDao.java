@@ -11,7 +11,7 @@ import java.util.List;
 public interface UsuarioDao {
 
     @Insert
-    void insertar(UsuarioEntity usuario);
+    long insertar(UsuarioEntity usuario);
 
     @Query("SELECT * FROM usuarios ORDER BY id DESC")
     List<UsuarioEntity> obtenerTodos();

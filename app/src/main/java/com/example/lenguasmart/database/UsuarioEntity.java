@@ -1,9 +1,15 @@
 package com.example.lenguasmart.database;
 
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "usuarios")
+@Entity(
+        tableName = "usuarios",
+        indices = {
+                @Index(value = {"correo"}, unique = true)
+        }
+)
 public class UsuarioEntity {
 
     @PrimaryKey(autoGenerate = true)
