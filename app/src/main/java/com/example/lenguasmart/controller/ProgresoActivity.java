@@ -19,7 +19,6 @@ import com.example.lenguasmart.repository.ProgresoRepository;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 public class ProgresoActivity extends AppCompatActivity {
@@ -33,6 +32,7 @@ public class ProgresoActivity extends AppCompatActivity {
     private ProgresoRepository progresoRepository;
 
     private int usuarioId;
+    private boolean actividadActiva = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,6 +69,8 @@ public class ProgresoActivity extends AppCompatActivity {
         progresoRepository = new ProgresoRepository(
                 LenguaSmartDatabase.getDatabase(this).progresoDao()
         );
+
+        actividadActiva = true;
 
         mostrarHistorial();
 
@@ -125,6 +127,10 @@ public class ProgresoActivity extends AppCompatActivity {
                 progreso,
                 (exitoso, mensaje) -> {
 
+                    if (!actividadActiva || isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
                     btnGuardarProgreso.setEnabled(true);
 
                     Toast.makeText(
@@ -147,11 +153,15 @@ public class ProgresoActivity extends AppCompatActivity {
 
     private void mostrarHistorial() {
 
+        if (progresoRepository == null || !actividadActiva) {
+            return;
+        }
+
         progresoRepository.obtenerPorUsuario(
                 usuarioId,
                 registros -> {
 
-                    if (isFinishing() || isDestroyed()) {
+                    if (!actividadActiva || isFinishing() || isDestroyed()) {
                         return;
                     }
 
@@ -198,10 +208,13 @@ public class ProgresoActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+
+        actividadActiva = false;
 
         if (progresoRepository != null) {
             progresoRepository.cerrar();
         }
+
+        super.onDestroy();
     }
 }
