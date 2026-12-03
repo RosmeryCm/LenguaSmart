@@ -1,35 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:layout_margin="8dp"
-    android:background="#EAF2FF">
-
-    <TextView
-        android:id="@+id/txtTituloUnidad"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/ls_surface"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/ls_divider"
+    app:strokeWidth="1dp">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Saludos básicos"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#1E3A8A" />
-
-    <TextView
-        android:id="@+id/txtIdiomaUnidad"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Inglés"
-        android:textSize="15sp"
-        android:layout_marginTop="5dp" />
-
-    <TextView
-        android:id="@+id/txtNivelUnidad"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Nivel básico"
-        android:textSize="14sp"
-        android:layout_marginTop="5dp" />
-
-</LinearLayout>
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+        <TextView
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_usuario_avatar"
+            android:gravity="center"
+            android:text="📘"
+            android:textSize="25sp" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvTituloUnidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Unidad de aprendizaje"
+                android:textColor="@color/ls_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvIdiomaUnidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Inglés"
+                android:textColor="@color/ls_sky_dark"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvNivelUnidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Nivel: Básico"
+                android:textColor="@color/ls_text_secondary"
+                android:textSize="12sp" />
+            <TextView
+                android:id="@+id/tvCantidadUnidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_chip_sky"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="10 palabras"
+                android:textColor="@color/ls_sky_dark"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="›"
+            android:textColor="@color/ls_slate"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

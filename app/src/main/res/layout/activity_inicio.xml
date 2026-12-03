@@ -1,63 +1,245 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/ls_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/ls_background"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="28dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/ls_sky_dark"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="5dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_home_header"
+                android:orientation="vertical"
+                android:padding="23dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LENGUASMART  •  APRENDE A TU RITMO"
+                    android:textColor="#F5FBFF"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.08"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvSaludoInicio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="¡Hola! Bienvenido a tu espacio de aprendizaje"
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp"
+                    android:fontFamily="sans"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:text="Aprende vocabulario, practica y alcanza nuevas metas cada día."
+                    android:textColor="#F4FAFD"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="3dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_chip_brown"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp"
+                    android:text="Tu aprendizaje comienza aquí"
+                    android:textColor="#4B4036"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="LenguaSmart"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:textColor="#2563EB"
-            android:layout_marginTop="35dp"/>
+            android:layout_marginTop="25dp"
+            android:text="Tu espacio de aprendizaje"
+            android:textColor="@color/ls_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Elige qué quieres hacer hoy"
+            android:textColor="@color/ls_text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            app:cardBackgroundColor="@color/ls_surface"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/ls_divider"
+            app:strokeWidth="1dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSeleccionIdioma"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:text="Elegir idioma y nivel"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:gravity="center_vertical"
+                    app:icon="@android:drawable/ic_menu_compass"
+                    app:iconGravity="textStart"
+                    app:iconPadding="14dp"
+                    app:backgroundTint="@color/ls_sky_dark"
+                    app:cornerRadius="15dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUnidades"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Explorar unidades"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/ls_text_primary"
+                    app:icon="@android:drawable/ic_menu_agenda"
+                    app:iconTint="@color/ls_slate"
+                    app:iconGravity="textStart"
+                    app:iconPadding="14dp"
+                    app:backgroundTint="@color/ls_slate_light"
+                    app:cornerRadius="15dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProgreso"
+                    android:layout_width="match_parent"
+                    android:layout_height="58dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Consultar mi progreso"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/ls_text_primary"
+                    app:icon="@android:drawable/ic_menu_my_calendar"
+                    app:iconTint="@color/ls_sky_dark"
+                    app:iconGravity="textStart"
+                    app:iconPadding="14dp"
+                    app:backgroundTint="@color/ls_sky_light"
+                    app:cornerRadius="15dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegistroInicio"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Crear cuenta / registrarse"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:textColor="@color/ls_text_primary"
+                    app:icon="@android:drawable/ic_menu_edit"
+                    app:iconTint="@color/ls_brown"
+                    app:iconGravity="textStart"
+                    app:iconPadding="14dp"
+                    app:backgroundTint="@color/ls_brown_light"
+                    app:cornerRadius="15dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="17dp"
+            app:cardBackgroundColor="@color/ls_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Administración"
+                    android:textColor="@color/ls_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUsuarios"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="Usuarios"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ls_text_primary"
+                    app:icon="@android:drawable/ic_menu_manage"
+                    app:iconTint="@color/ls_slate"
+                    app:backgroundTint="@color/ls_slate_light"
+                    app:cornerRadius="13dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:text="Cerrar sesión"
+            android:textAllCaps="false"
+            android:textColor="@color/ls_danger"
+            android:textSize="14sp"
+            app:backgroundTint="@color/ls_danger_light"
+            app:cornerRadius="15dp"
+            app:icon="@android:drawable/ic_lock_power_off"
+            app:iconTint="@color/ls_danger"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Aprende nuevos idiomas de manera sencilla"
-            android:textSize="17sp"
+            android:layout_marginTop="18dp"
             android:gravity="center"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="35dp"/>
-
-        <Button
-            android:id="@+id/btnRegistroInicio"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Registrarse"/>
-
-        <Button
-            android:id="@+id/btnSeleccionIdioma"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Seleccionar idioma"
-            android:layout_marginTop="15dp"/>
-
-        <Button
-            android:id="@+id/btnUnidades"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Ver unidades"
-            android:layout_marginTop="15dp"/>
-
-        <Button
-            android:id="@+id/btnProgreso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Mi progreso"
-            android:layout_marginTop="15dp"/>
-
+            android:text="Pequeños pasos, grandes aprendizajes."
+            android:textColor="@color/ls_text_secondary"
+            android:textSize="12sp" />
     </LinearLayout>
-
 </ScrollView>
 
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navInferior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ls_surface"
+        app:menu="@menu/menu_inicio"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/ls_sky_dark"
+        app:itemTextColor="@color/ls_slate"
+        app:itemHorizontalTranslationEnabled="false" />
 
+</LinearLayout>

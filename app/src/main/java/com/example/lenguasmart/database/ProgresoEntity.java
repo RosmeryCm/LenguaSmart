@@ -1,6 +1,8 @@
 package com.example.lenguasmart.database;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "progresos")
@@ -10,11 +12,41 @@ public class ProgresoEntity {
     private int id;
 
     private int usuarioId;
+
     private String unidad;
+
     private String dificultad;
+
     private boolean necesitaRepetir;
+
     private String fecha;
 
+
+    @ColumnInfo(defaultValue = "0")
+    private int puntuacion;
+
+    @ColumnInfo(defaultValue = "0")
+    private int totalPreguntas;
+
+    public ProgresoEntity(
+            int usuarioId,
+            String unidad,
+            String dificultad,
+            boolean necesitaRepetir,
+            String fecha,
+            int puntuacion,
+            int totalPreguntas) {
+
+        this.usuarioId = usuarioId;
+        this.unidad = unidad;
+        this.dificultad = dificultad;
+        this.necesitaRepetir = necesitaRepetir;
+        this.fecha = fecha;
+        this.puntuacion = puntuacion;
+        this.totalPreguntas = totalPreguntas;
+    }
+
+    @Ignore
     public ProgresoEntity(
             int usuarioId,
             String unidad,
@@ -22,11 +54,15 @@ public class ProgresoEntity {
             boolean necesitaRepetir,
             String fecha) {
 
-        this.usuarioId = usuarioId;
-        this.unidad = unidad;
-        this.dificultad = dificultad;
-        this.necesitaRepetir = necesitaRepetir;
-        this.fecha = fecha;
+        this(
+                usuarioId,
+                unidad,
+                dificultad,
+                necesitaRepetir,
+                fecha,
+                0,
+                0
+        );
     }
 
     public int getId() {
@@ -53,6 +89,14 @@ public class ProgresoEntity {
         return fecha;
     }
 
+    public int getPuntuacion() {
+        return puntuacion;
+    }
+
+    public int getTotalPreguntas() {
+        return totalPreguntas;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -75,5 +119,13 @@ public class ProgresoEntity {
 
     public void setFecha(String fecha) {
         this.fecha = fecha;
+    }
+
+    public void setPuntuacion(int puntuacion) {
+        this.puntuacion = puntuacion;
+    }
+
+    public void setTotalPreguntas(int totalPreguntas) {
+        this.totalPreguntas = totalPreguntas;
     }
 }

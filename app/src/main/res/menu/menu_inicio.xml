@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navInicio"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/navIdiomas"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Idiomas" />
+    <item
+        android:id="@+id/navUnidades"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Unidades" />
+    <item
+        android:id="@+id/navProgreso"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Progreso" />
+</menu>

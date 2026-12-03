@@ -15,11 +15,14 @@ import com.example.lenguasmart.R;
 import com.example.lenguasmart.database.LenguaSmartDatabase;
 import com.example.lenguasmart.repository.UsuarioRepository;
 
+import java.util.Locale;
+
 public class RegistroActivity extends AppCompatActivity {
 
     private EditText etNombre;
     private EditText etCorreo;
     private EditText etContrasena;
+
     private CheckBox checkTerminos;
     private Button btnRegistrar;
 
@@ -33,6 +36,7 @@ public class RegistroActivity extends AppCompatActivity {
         etNombre = findViewById(R.id.etNombre);
         etCorreo = findViewById(R.id.etCorreo);
         etContrasena = findViewById(R.id.etContrasena);
+
         checkTerminos = findViewById(R.id.checkTerminos);
         btnRegistrar = findViewById(R.id.btnRegistrar);
 
@@ -47,8 +51,10 @@ public class RegistroActivity extends AppCompatActivity {
 
         String nombre = etNombre.getText().toString().trim();
 
-        String correo = etCorreo.getText().toString()
-                .trim().toLowerCase();
+        String correo = etCorreo.getText()
+                .toString()
+                .trim()
+                .toLowerCase(Locale.ROOT);
 
         String contrasena = etContrasena.getText().toString();
 
@@ -65,9 +71,7 @@ public class RegistroActivity extends AppCompatActivity {
         }
 
         if (contrasena.length() < 8) {
-            etContrasena.setError(
-                    "La contraseña debe tener al menos 8 caracteres"
-            );
+            etContrasena.setError("Utiliza al menos 8 caracteres");
             etContrasena.requestFocus();
             return;
         }
@@ -86,7 +90,12 @@ public class RegistroActivity extends AppCompatActivity {
         usuarioRepository.registrarUsuarioConId(
                 nombre,
                 correo,
+                contrasena,
                 (exitoso, mensaje, usuarioId) -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
 
                     btnRegistrar.setEnabled(true);
 
@@ -110,18 +119,25 @@ public class RegistroActivity extends AppCompatActivity {
                                 .putString("usuario_correo", correo)
                                 .apply();
 
-                        finish();
+                        abrirInicio();
                     }
                 }
         );
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
+    private void abrirInicio() {
 
-        if (usuarioRepository != null) {
-            usuarioRepository.cerrar();
-        }
+        Intent intent = new Intent(
+                RegistroActivity.this,
+                InicioActivity.class
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+        finish();
     }
 }

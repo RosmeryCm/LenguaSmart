@@ -1,83 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
+    android:layout_height="match_parent"
+    android:background="@color/ls_background"
+    android:fillViewport="true">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
-
+        android:padding="20dp">
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/titulo_idioma"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginBottom="24dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/elegir_idioma"/>
-
-        <Spinner
-            android:id="@+id/spIdioma"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/elegir_nivel"
-            android:layout_marginTop="20dp"/>
-
-        <RadioGroup
-            android:id="@+id/rgNivel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <RadioButton
-                android:id="@+id/rbPrincipiante"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nivel_principiante"/>
-
-            <RadioButton
-                android:id="@+id/rbIntermedio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nivel_intermedio"/>
-
-            <RadioButton
-                android:id="@+id/rbAvanzado"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nivel_avanzado"/>
-
-        </RadioGroup>
-
-        <CheckBox
-            android:id="@+id/checkMeta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/meta_diaria"/>
-
-        <Switch
-            android:id="@+id/switchPronunciacion"
+            android:text="CONFIGURACIÓN DE APRENDIZAJE"
+            android:textColor="@color/ls_sky_dark"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/practicar_pronunciacion"/>
-
-        <Button
-            android:id="@+id/btnContinuar"
+            android:layout_marginTop="9dp"
+            android:text="Elige tu camino"
+            android:textColor="@color/ls_text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/boton_continuar"/>
-
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:text="Personaliza el idioma y la dificultad para adaptar tus actividades."
+            android:textColor="@color/ls_text_secondary"
+            android:textSize="14sp" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/ls_surface"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/ls_divider"
+            app:strokeWidth="1dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="19dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="01  ·  Idioma que deseas aprender"
+                    android:textColor="@color/ls_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <Spinner
+                    android:id="@+id/spIdioma"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_usuario_input"
+                    android:paddingHorizontal="12dp" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="18dp"
+                    android:background="@color/ls_divider" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="02  ·  Tu nivel actual"
+                    android:textColor="@color/ls_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <RadioGroup
+                    android:id="@+id/rgNivel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+                    <RadioButton
+                        android:id="@+id/rbPrincipiante"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/ls_sky_dark"
+                        android:paddingStart="8dp"
+                        android:text="Principiante · Estoy empezando"
+                        android:textColor="@color/ls_text_primary"
+                        android:textSize="14sp" />
+                    <RadioButton
+                        android:id="@+id/rbIntermedio"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/ls_sky_dark"
+                        android:paddingStart="8dp"
+                        android:text="Intermedio · Ya conozco lo básico"
+                        android:textColor="@color/ls_text_primary"
+                        android:textSize="14sp" />
+                    <RadioButton
+                        android:id="@+id/rbAvanzado"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:buttonTint="@color/ls_sky_dark"
+                        android:paddingStart="8dp"
+                        android:text="Avanzado · Quiero perfeccionarme"
+                        android:textColor="@color/ls_text_primary"
+                        android:textSize="14sp" />
+                </RadioGroup>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/ls_divider" />
+                <CheckBox
+                    android:id="@+id/checkMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/ls_sky_dark"
+                    android:text="Quiero establecer una meta diaria"
+                    android:textColor="@color/ls_text_primary"
+                    android:textSize="14sp" />
+                <Switch
+                    android:id="@+id/switchPronunciacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:checked="false"
+                    android:showText="false"
+                    android:text="Incluir práctica de pronunciación"
+                    android:textColor="@color/ls_text_primary"
+                    android:textSize="14sp"
+                    android:thumbTint="@color/ls_sky_dark"
+                    android:trackTint="@color/ls_sky_light" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnContinuar"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="20dp"
+                    android:text="Guardar preferencias"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/ls_sky_dark"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-
 </ScrollView>
-

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ls_brown_light">#554536</color>
+    <color name="ls_brown">#D1B397</color>
+    <color name="ls_sky">#8BCBEA</color>
+    <color name="ls_sky_dark">#398FB8</color>
+    <color name="ls_sky_light">#294B5D</color>
+    <color name="ls_slate">#AAB8C0</color>
+    <color name="ls_slate_light">#45545D</color>
+    <color name="ls_background">#202A30</color>
+    <color name="ls_surface">#303C43</color>
+    <color name="ls_text_primary">#F4F5F6</color>
+    <color name="ls_text_secondary">#C0CBD1</color>
+    <color name="ls_danger">#EF625D</color>
+    <color name="ls_danger_light">#512C2C</color>
+    <color name="ls_success">#78BD9D</color>
+    <color name="ls_success_light">#29483B</color>
+    <color name="ls_white">#FFFFFF</color>
+    <color name="ls_black">#101719</color>
+    <color name="ls_divider">#46535A</color>
+</resources>

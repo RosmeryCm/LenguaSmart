@@ -2,4 +2,31 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#6651D8</color>
+    <color name="primary_dark">#4937B5</color>
+    <color name="secondary">#FF8A65</color>
+    <color name="background_app">#F5F6FC</color>
+    <color name="text_primary">#25264A</color>
+    <color name="text_secondary">#777A91</color>
+    <color name="success">#22B573</color>
+    <color name="danger">#EF5364</color>
+
+    <color name="ls_brown_light">#E8D8C7</color>
+    <color name="ls_brown">#B99574</color>
+    <color name="ls_sky">#8BCBEA</color>
+    <color name="ls_sky_dark">#398FB8</color>
+    <color name="ls_sky_light">#EAF6FC</color>
+    <color name="ls_slate">#687780</color>
+    <color name="ls_slate_light">#EFF2F4</color>
+    <color name="ls_background">#F7F4F0</color>
+    <color name="ls_surface">#FFFFFF</color>
+    <color name="ls_text_primary">#35434C</color>
+    <color name="ls_text_secondary">#77838B</color>
+    <color name="ls_danger">#E53935</color>
+    <color name="ls_danger_light">#FDEDEC</color>
+    <color name="ls_success">#4F9B7A</color>
+    <color name="ls_success_light">#E4F4EC</color>
+    <color name="ls_white">#FFFFFF</color>
+    <color name="ls_black">#263238</color>
+    <color name="ls_divider">#E1E5E8</color>
 </resources>

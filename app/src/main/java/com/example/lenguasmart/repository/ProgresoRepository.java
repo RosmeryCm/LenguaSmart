@@ -12,157 +12,119 @@ import java.util.concurrent.Executors;
 
 public class ProgresoRepository {
 
+    public interface OperacionCallback {
+        void completar(boolean exitoso, String mensaje);
+    }
+
+    public interface ConsultaCallback {
+        void completar(List<ProgresoEntity> registros);
+    }
+
     private final ProgresoDao progresoDao;
     private final ExecutorService executor;
-    private final Handler mainHandler;
+    private final Handler handler;
 
     public ProgresoRepository(ProgresoDao progresoDao) {
-
         this.progresoDao = progresoDao;
         this.executor = Executors.newSingleThreadExecutor();
-        this.mainHandler = new Handler(Looper.getMainLooper());
+        this.handler = new Handler(Looper.getMainLooper());
     }
-    public void guardar(
-            ProgresoEntity progreso,
-            OperacionCallback callback) {
 
+    public void guardar(ProgresoEntity progreso, OperacionCallback callback) {
         executor.execute(() -> {
-
             try {
+                long id = progresoDao.insertar(progreso);
 
-                progresoDao.insertar(progreso);
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                true,
-                                "Progreso guardado correctamente"
+                handler.post(() ->
+                        callback.completar(
+                                id > 0,
+                                id > 0 ? "Progreso guardado correctamente" : "No se pudo guardar"
                         )
                 );
 
             } catch (Exception e) {
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                false,
-                                "Error al guardar el progreso"
-                        )
+                handler.post(() ->
+                        callback.completar(false, "Error al guardar el progreso")
                 );
             }
         });
     }
-    public void obtenerPorUsuario(
-            int usuarioId,
-            ConsultaCallback callback) {
 
+    public void obtenerPorUsuario(int usuarioId, ConsultaCallback callback) {
         executor.execute(() -> {
-
             try {
-
-                List<ProgresoEntity> lista =
+                List<ProgresoEntity> registros =
                         progresoDao.obtenerPorUsuario(usuarioId);
 
-                mainHandler.post(() ->
-                        callback.onResultado(lista)
-                );
+                handler.post(() -> callback.completar(registros));
 
             } catch (Exception e) {
-
-                mainHandler.post(() ->
-                        callback.onResultado(null)
-                );
+                handler.post(() -> callback.completar(null));
             }
         });
     }
+
     public void actualizar(
-            ProgresoEntity progreso,
-            OperacionCallback callback) {
-
-        executor.execute(() -> {
-
-            try {
-
-                progresoDao.actualizar(progreso);
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                true,
-                                "Progreso actualizado correctamente"
-                        )
-                );
-
-            } catch (Exception e) {
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                false,
-                                "Error al actualizar el progreso"
-                        )
-                );
-            }
-        });
-    }
-    public void eliminar(
-            ProgresoEntity progreso,
-            OperacionCallback callback) {
-
-        executor.execute(() -> {
-
-            try {
-
-                progresoDao.eliminar(progreso);
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                true,
-                                "Progreso eliminado correctamente"
-                        )
-                );
-
-            } catch (Exception e) {
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                false,
-                                "Error al eliminar el progreso"
-                        )
-                );
-            }
-        });
-    }
-    public void eliminarPorUsuario(
+            int id,
             int usuarioId,
-            OperacionCallback callback) {
-
+            String unidad,
+            String dificultad,
+            boolean repetir,
+            OperacionCallback callback
+    ) {
         executor.execute(() -> {
-
             try {
+                int resultado = progresoDao.actualizar(
+                        id,
+                        usuarioId,
+                        unidad,
+                        dificultad,
+                        repetir
+                );
 
-                progresoDao.eliminarPorUsuario(usuarioId);
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                true,
-                                "Historial eliminado correctamente"
+                handler.post(() ->
+                        callback.completar(
+                                resultado > 0,
+                                resultado > 0
+                                        ? "Progreso actualizado correctamente"
+                                        : "No se encontró el progreso"
                         )
                 );
 
             } catch (Exception e) {
-
-                mainHandler.post(() ->
-                        callback.onResultado(
-                                false,
-                                "Error al eliminar el historial"
-                        )
+                handler.post(() ->
+                        callback.completar(false, "Error al actualizar el progreso")
                 );
             }
         });
     }
-    public interface OperacionCallback {
-        void onResultado(boolean exitoso, String mensaje);
+
+    public void eliminar(
+            int id,
+            int usuarioId,
+            OperacionCallback callback
+    ) {
+        executor.execute(() -> {
+            try {
+                int resultado = progresoDao.eliminar(id, usuarioId);
+
+                handler.post(() ->
+                        callback.completar(
+                                resultado > 0,
+                                resultado > 0
+                                        ? "Progreso eliminado correctamente"
+                                        : "No se encontró el progreso"
+                        )
+                );
+
+            } catch (Exception e) {
+                handler.post(() ->
+                        callback.completar(false, "Error al eliminar el progreso")
+                );
+            }
+        });
     }
-    public interface ConsultaCallback {
-        void onResultado(List<ProgresoEntity> lista);
-    }
+
     public void cerrar() {
         executor.shutdown();
     }

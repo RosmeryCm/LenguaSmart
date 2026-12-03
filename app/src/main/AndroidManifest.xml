@@ -16,35 +16,40 @@
             android:exported="true">
 
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
         </activity>
 
         <activity
             android:name=".controller.RegistroActivity"
-            android:exported="false" />
+            android:exported="false"/>
 
         <activity
             android:name=".controller.SeleccionIdiomaActivity"
-            android:exported="false" />
+            android:exported="false"/>
 
         <activity
             android:name=".controller.ListaUnidadesActivity"
-            android:exported="false" />
+            android:exported="false"/>
 
         <activity
             android:name=".controller.DetalleUnidadActivity"
-            android:exported="false" />
+            android:exported="false"/>
 
         <activity
             android:name=".controller.ProgresoActivity"
-            android:exported="false" />
+            android:exported="false"/>
+
+        <activity
+            android:name=".controller.UsuariosActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".controller.PracticaActivity"
+            android:exported="false"/>
 
     </application>
 
 </manifest>
-
-
-

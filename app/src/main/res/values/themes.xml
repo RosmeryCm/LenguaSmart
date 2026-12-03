@@ -1,9 +1,30 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
     <style name="Base.Theme.LenguaSmart" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/ls_sky_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/ls_sky_light</item>
+        <item name="colorOnPrimaryContainer">@color/ls_text_primary</item>
+        <item name="colorSecondary">@color/ls_brown</item>
+        <item name="colorOnSecondary">@color/ls_text_primary</item>
+        <item name="colorSecondaryContainer">@color/ls_brown_light</item>
+        <item name="colorOnSecondaryContainer">@color/ls_text_primary</item>
+        <item name="colorTertiary">@color/ls_slate</item>
+        <item name="colorOnTertiary">@android:color/white</item>
+        <item name="colorSurface">@color/ls_surface</item>
+        <item name="colorOnSurface">@color/ls_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ls_slate_light</item>
+        <item name="colorOnSurfaceVariant">@color/ls_text_secondary</item>
+        <item name="colorOutline">@color/ls_divider</item>
+        <item name="colorError">@color/ls_danger</item>
+        <item name="colorOnError">@android:color/white</item>
+        <item name="colorErrorContainer">@color/ls_danger_light</item>
+        <item name="android:colorBackground">@color/ls_background</item>
+        <item name="android:statusBarColor">@color/ls_sky_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/ls_background</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/ls_background</item>
     </style>
-
     <style name="Theme.LenguaSmart" parent="Base.Theme.LenguaSmart" />
 </resources>
