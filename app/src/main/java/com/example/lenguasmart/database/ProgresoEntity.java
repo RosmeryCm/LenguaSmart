@@ -12,15 +12,10 @@ public class ProgresoEntity {
     private int id;
 
     private int usuarioId;
-
     private String unidad;
-
     private String dificultad;
-
     private boolean necesitaRepetir;
-
     private String fecha;
-
 
     @ColumnInfo(defaultValue = "0")
     private int puntuacion;
@@ -54,15 +49,8 @@ public class ProgresoEntity {
             boolean necesitaRepetir,
             String fecha) {
 
-        this(
-                usuarioId,
-                unidad,
-                dificultad,
-                necesitaRepetir,
-                fecha,
-                0,
-                0
-        );
+        this(usuarioId, unidad, dificultad, necesitaRepetir,
+                fecha, 0, 0);
     }
 
     public int getId() {

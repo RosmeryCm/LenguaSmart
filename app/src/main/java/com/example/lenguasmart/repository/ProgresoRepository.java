@@ -30,31 +30,36 @@ public class ProgresoRepository {
         this.handler = new Handler(Looper.getMainLooper());
     }
 
-    public void guardar(ProgresoEntity progreso, OperacionCallback callback) {
+    public void guardar(
+            ProgresoEntity progreso,
+            OperacionCallback callback) {
+
         executor.execute(() -> {
             try {
                 long id = progresoDao.insertar(progreso);
 
-                handler.post(() ->
-                        callback.completar(
-                                id > 0,
-                                id > 0 ? "Progreso guardado correctamente" : "No se pudo guardar"
-                        )
-                );
+                handler.post(() -> callback.completar(
+                        id > 0,
+                        id > 0
+                                ? "Progreso guardado correctamente"
+                                : "No se pudo guardar"
+                ));
 
             } catch (Exception e) {
-                handler.post(() ->
-                        callback.completar(false, "Error al guardar el progreso")
-                );
+                handler.post(() -> callback.completar(
+                        false,
+                        "Error al guardar el progreso"
+                ));
             }
         });
     }
 
-    public void obtenerPorUsuario(int usuarioId, ConsultaCallback callback) {
+    public void obtenerTodos(ConsultaCallback callback) {
+
         executor.execute(() -> {
             try {
                 List<ProgresoEntity> registros =
-                        progresoDao.obtenerPorUsuario(usuarioId);
+                        progresoDao.obtenerTodos();
 
                 handler.post(() -> callback.completar(registros));
 
@@ -66,61 +71,56 @@ public class ProgresoRepository {
 
     public void actualizar(
             int id,
-            int usuarioId,
             String unidad,
             String dificultad,
             boolean repetir,
-            OperacionCallback callback
-    ) {
+            OperacionCallback callback) {
+
         executor.execute(() -> {
             try {
                 int resultado = progresoDao.actualizar(
                         id,
-                        usuarioId,
                         unidad,
                         dificultad,
                         repetir
                 );
 
-                handler.post(() ->
-                        callback.completar(
-                                resultado > 0,
-                                resultado > 0
-                                        ? "Progreso actualizado correctamente"
-                                        : "No se encontró el progreso"
-                        )
-                );
+                handler.post(() -> callback.completar(
+                        resultado > 0,
+                        resultado > 0
+                                ? "Progreso actualizado correctamente"
+                                : "No se encontró el progreso"
+                ));
 
             } catch (Exception e) {
-                handler.post(() ->
-                        callback.completar(false, "Error al actualizar el progreso")
-                );
+                handler.post(() -> callback.completar(
+                        false,
+                        "Error al actualizar el progreso"
+                ));
             }
         });
     }
 
     public void eliminar(
             int id,
-            int usuarioId,
-            OperacionCallback callback
-    ) {
+            OperacionCallback callback) {
+
         executor.execute(() -> {
             try {
-                int resultado = progresoDao.eliminar(id, usuarioId);
+                int resultado = progresoDao.eliminar(id);
 
-                handler.post(() ->
-                        callback.completar(
-                                resultado > 0,
-                                resultado > 0
-                                        ? "Progreso eliminado correctamente"
-                                        : "No se encontró el progreso"
-                        )
-                );
+                handler.post(() -> callback.completar(
+                        resultado > 0,
+                        resultado > 0
+                                ? "Progreso eliminado correctamente"
+                                : "No se encontró el progreso"
+                ));
 
             } catch (Exception e) {
-                handler.post(() ->
-                        callback.completar(false, "Error al eliminar el progreso")
-                );
+                handler.post(() -> callback.completar(
+                        false,
+                        "Error al eliminar el progreso"
+                ));
             }
         });
     }

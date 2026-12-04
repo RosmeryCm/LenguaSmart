@@ -1,7 +1,6 @@
 package com.example.lenguasmart.controller;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
@@ -27,8 +26,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
-import android.speech.tts.TextToSpeech;
 
 public class PracticaActivity extends AppCompatActivity {
 
@@ -62,7 +59,7 @@ public class PracticaActivity extends AppCompatActivity {
     private String unidad;
     private String idioma;
 
-    private int usuarioId;
+    private int usuarioId = 0;
 
     private TextToSpeech lectorVoz;
     private boolean vozDisponible = false;
@@ -79,7 +76,6 @@ public class PracticaActivity extends AppCompatActivity {
         inicializarVistas();
 
         unidad = getIntent().getStringExtra("titulo");
-
         idioma = getIntent().getStringExtra("idioma");
 
         if (unidad == null || idioma == null) {
@@ -94,27 +90,6 @@ public class PracticaActivity extends AppCompatActivity {
             return;
         }
 
-        SharedPreferences sesion =
-                getSharedPreferences(
-                        "LenguaSmartSesion",
-                        MODE_PRIVATE
-                );
-
-        long id = sesion.getLong("usuario_id", -1);
-
-        if (id <= 0 || id > Integer.MAX_VALUE) {
-
-            Toast.makeText(
-                    this,
-                    "Debes iniciar sesión para practicar",
-                    Toast.LENGTH_LONG
-            ).show();
-
-            finish();
-            return;
-        }
-
-        usuarioId = (int) id;
 
         preguntas = BancoPreguntas.obtenerPreguntas(idioma);
 
@@ -489,6 +464,18 @@ public class PracticaActivity extends AppCompatActivity {
         }
 
         resultadoGuardado = true;
+
+        if (usuarioId <= 0) {
+
+            Toast.makeText(
+                    this,
+                    "Práctica completada. Resultado: " +
+                            porcentaje + "%. Tu evaluación final está lista.",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            return;
+        }
 
         String fecha = new SimpleDateFormat(
                 "dd/MM/yyyy HH:mm",

@@ -1,6 +1,5 @@
 package com.example.lenguasmart.controller;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -45,50 +44,21 @@ public class ProgresoActivity extends AppCompatActivity
     private ProgresoRepository repository;
     private ProgresoAdapter adapter;
 
-    private int usuarioId;
+    private final int usuarioId = 0;
+
     private int progresoSeleccionadoId = -1;
 
     private boolean actividadActiva = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_progreso);
 
         inicializarVistas();
 
-        SharedPreferences sesion =
-                getSharedPreferences(
-                        "LenguaSmartSesion",
-                        MODE_PRIVATE
-                );
-
-        long idGuardado = sesion.getLong(
-                "usuario_id",
-                -1
-        );
-
-        if (idGuardado <= 0 ||
-                idGuardado > Integer.MAX_VALUE) {
-
-            Toast.makeText(
-                    this,
-                    "Debes registrarte para guardar tu progreso",
-                    Toast.LENGTH_LONG
-            ).show();
-
-            finish();
-            return;
-        }
-
-        usuarioId = (int) idGuardado;
-
         repository = new ProgresoRepository(
-                LenguaSmartDatabase
-                        .getDatabase(this)
-                        .progresoDao()
+                LenguaSmartDatabase.getDatabase(this).progresoDao()
         );
 
         adapter = new ProgresoAdapter(this);
@@ -98,33 +68,20 @@ public class ProgresoActivity extends AppCompatActivity
         );
 
         rvHistorial.setAdapter(adapter);
-
         rvHistorial.setNestedScrollingEnabled(false);
 
         String unidadInicial =
-                getIntent().getStringExtra(
-                        "unidad_seleccionada"
-                );
+                getIntent().getStringExtra("unidad_seleccionada");
 
-        if (unidadInicial != null &&
-                !unidadInicial.trim().isEmpty()) {
-
+        if (unidadInicial != null && !unidadInicial.trim().isEmpty()) {
             etUnidad.setText(unidadInicial);
         }
 
         actividadActiva = true;
 
-        btnGuardar.setOnClickListener(
-                v -> guardarProgreso()
-        );
-
-        btnActualizar.setOnClickListener(
-                v -> actualizarProgreso()
-        );
-
-        btnCancelar.setOnClickListener(
-                v -> cancelarEdicion()
-        );
+        btnGuardar.setOnClickListener(v -> guardarProgreso());
+        btnActualizar.setOnClickListener(v -> actualizarProgreso());
+        btnCancelar.setOnClickListener(v -> cancelarEdicion());
 
         mostrarHistorial();
     }
@@ -132,48 +89,26 @@ public class ProgresoActivity extends AppCompatActivity
     private void inicializarVistas() {
 
         etUnidad = findViewById(R.id.etUnidad);
+        rgDificultad = findViewById(R.id.rgDificultad);
+        checkRepetir = findViewById(R.id.checkRepetir);
 
-        rgDificultad = findViewById(
-                R.id.rgDificultad
-        );
+        tvSinProgreso = findViewById(R.id.tvSinProgreso);
+        rvHistorial = findViewById(R.id.rvHistorialProgreso);
 
-        checkRepetir = findViewById(
-                R.id.checkRepetir
-        );
-
-        tvSinProgreso = findViewById(
-                R.id.tvSinProgreso
-        );
-
-        rvHistorial = findViewById(
-                R.id.rvHistorialProgreso
-        );
-
-        btnGuardar = findViewById(
-                R.id.btnGuardarProgreso
-        );
-
-        btnActualizar = findViewById(
-                R.id.btnActualizarProgreso
-        );
-
-        btnCancelar = findViewById(
-                R.id.btnCancelarEdicionProgreso
-        );
+        btnGuardar = findViewById(R.id.btnGuardarProgreso);
+        btnActualizar = findViewById(R.id.btnActualizarProgreso);
+        btnCancelar = findViewById(R.id.btnCancelarEdicionProgreso);
     }
 
     private String obtenerDificultad() {
 
-        int seleccionado =
-                rgDificultad.getCheckedRadioButtonId();
+        int seleccionado = rgDificultad.getCheckedRadioButtonId();
 
         if (seleccionado == -1) {
             return null;
         }
 
-        RadioButton radio = findViewById(
-                seleccionado
-        );
+        RadioButton radio = findViewById(seleccionado);
 
         return radio == null
                 ? null
@@ -182,20 +117,13 @@ public class ProgresoActivity extends AppCompatActivity
 
     private boolean validarFormulario() {
 
-        if (etUnidad.getText().toString()
-                .trim().isEmpty()) {
-
-            etUnidad.setError(
-                    "Escribe la unidad practicada"
-            );
-
+        if (etUnidad.getText().toString().trim().isEmpty()) {
+            etUnidad.setError("Escribe la unidad practicada");
             etUnidad.requestFocus();
-
             return false;
         }
 
         if (obtenerDificultad() == null) {
-
             Toast.makeText(
                     this,
                     "Selecciona una dificultad",
@@ -229,38 +157,30 @@ public class ProgresoActivity extends AppCompatActivity
 
         btnGuardar.setEnabled(false);
 
-        repository.guardar(
-                progreso,
-                (exitoso, mensaje) -> {
+        repository.guardar(progreso, (exitoso, mensaje) -> {
 
-                    if (!actividadActiva ||
-                            isFinishing() ||
-                            isDestroyed()) {
-                        return;
-                    }
+            if (!actividadActiva || isFinishing() || isDestroyed()) {
+                return;
+            }
 
-                    btnGuardar.setEnabled(true);
+            btnGuardar.setEnabled(true);
 
-                    Toast.makeText(
-                            this,
-                            mensaje,
-                            Toast.LENGTH_SHORT
-                    ).show();
+            Toast.makeText(
+                    this,
+                    mensaje,
+                    Toast.LENGTH_SHORT
+            ).show();
 
-                    if (exitoso) {
-
-                        limpiarFormulario();
-
-                        mostrarHistorial();
-                    }
-                }
-        );
+            if (exitoso) {
+                limpiarFormulario();
+                mostrarHistorial();
+            }
+        });
     }
 
     private void actualizarProgreso() {
 
-        if (progresoSeleccionadoId <= 0 ||
-                !validarFormulario()) {
+        if (progresoSeleccionadoId <= 0 || !validarFormulario()) {
             return;
         }
 
@@ -268,15 +188,12 @@ public class ProgresoActivity extends AppCompatActivity
 
         repository.actualizar(
                 progresoSeleccionadoId,
-                usuarioId,
                 etUnidad.getText().toString().trim(),
                 obtenerDificultad(),
                 checkRepetir.isChecked(),
                 (exitoso, mensaje) -> {
 
-                    if (!actividadActiva ||
-                            isFinishing() ||
-                            isDestroyed()) {
+                    if (!actividadActiva || isFinishing() || isDestroyed()) {
                         return;
                     }
 
@@ -289,9 +206,7 @@ public class ProgresoActivity extends AppCompatActivity
                     ).show();
 
                     if (exitoso) {
-
                         cancelarEdicion();
-
                         mostrarHistorial();
                     }
                 }
@@ -302,8 +217,7 @@ public class ProgresoActivity extends AppCompatActivity
     public void onEditar(ProgresoEntity progreso) {
 
         if (progreso.getDificultad() != null &&
-                progreso.getDificultad()
-                        .startsWith("Resultado:")) {
+                progreso.getDificultad().startsWith("Resultado:")) {
 
             Toast.makeText(
                     this,
@@ -316,44 +230,32 @@ public class ProgresoActivity extends AppCompatActivity
 
         progresoSeleccionadoId = progreso.getId();
 
-        etUnidad.setText(
-                progreso.getUnidad()
-        );
+        etUnidad.setText(progreso.getUnidad());
 
-        checkRepetir.setChecked(
-                progreso.isNecesitaRepetir()
-        );
+        checkRepetir.setChecked(progreso.isNecesitaRepetir());
 
-        for (int i = 0;
-             i < rgDificultad.getChildCount();
-             i++) {
+        for (int i = 0; i < rgDificultad.getChildCount(); i++) {
 
             View child = rgDificultad.getChildAt(i);
 
             if (child instanceof RadioButton) {
 
-                RadioButton radio =
-                        (RadioButton) child;
+                RadioButton radio = (RadioButton) child;
 
                 radio.setChecked(
-                        radio.getText()
-                                .toString()
+                        radio.getText().toString()
                                 .equals(progreso.getDificultad())
                 );
             }
         }
 
         btnGuardar.setVisibility(View.GONE);
-
         btnActualizar.setVisibility(View.VISIBLE);
-
         btnCancelar.setVisibility(View.VISIBLE);
 
         etUnidad.requestFocus();
 
-        ScrollView scroll = findViewById(
-                R.id.scrollProgreso
-        );
+        ScrollView scroll = findViewById(R.id.scrollProgreso);
 
         if (scroll != null) {
             scroll.smoothScrollTo(0, 0);
@@ -369,48 +271,37 @@ public class ProgresoActivity extends AppCompatActivity
     @Override
     public void onEliminar(ProgresoEntity progreso) {
 
-        AlertDialog dialog =
-                new AlertDialog.Builder(this)
-                        .setTitle("Eliminar práctica")
-                        .setMessage(
-                                "¿Deseas eliminar el registro de ‘" +
-                                        progreso.getUnidad() +
-                                        "’?"
-                        )
-                        .setNegativeButton(
-                                "Cancelar",
-                                (d, w) -> d.dismiss()
-                        )
-                        .setPositiveButton(
-                                "Eliminar",
-                                (d, w) ->
-                                        confirmarEliminacion(progreso)
-                        )
-                        .create();
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Eliminar práctica")
+                .setMessage(
+                        "¿Deseas eliminar el registro de ‘" +
+                                progreso.getUnidad() + "’?"
+                )
+                .setNegativeButton(
+                        "Cancelar",
+                        (d, w) -> d.dismiss()
+                )
+                .setPositiveButton(
+                        "Eliminar",
+                        (d, w) -> confirmarEliminacion(progreso)
+                )
+                .create();
 
-        dialog.setOnShowListener(v -> {
-
-            dialog.getButton(
-                    AlertDialog.BUTTON_POSITIVE
-            ).setTextColor(
-                    getColor(R.color.ls_danger)
-            );
-        });
+        dialog.setOnShowListener(v ->
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                        .setTextColor(getColor(R.color.ls_danger))
+        );
 
         dialog.show();
     }
 
-    private void confirmarEliminacion(
-            ProgresoEntity progreso) {
+    private void confirmarEliminacion(ProgresoEntity progreso) {
 
         repository.eliminar(
                 progreso.getId(),
-                usuarioId,
                 (exitoso, mensaje) -> {
 
-                    if (!actividadActiva ||
-                            isFinishing() ||
-                            isDestroyed()) {
+                    if (!actividadActiva || isFinishing() || isDestroyed()) {
                         return;
                     }
 
@@ -422,9 +313,7 @@ public class ProgresoActivity extends AppCompatActivity
 
                     if (exitoso) {
 
-                        if (progresoSeleccionadoId ==
-                                progreso.getId()) {
-
+                        if (progresoSeleccionadoId == progreso.getId()) {
                             cancelarEdicion();
                         }
 
@@ -441,80 +330,62 @@ public class ProgresoActivity extends AppCompatActivity
         limpiarFormulario();
 
         btnGuardar.setVisibility(View.VISIBLE);
-
         btnActualizar.setVisibility(View.GONE);
-
         btnCancelar.setVisibility(View.GONE);
     }
 
     private void mostrarHistorial() {
 
-        if (repository == null ||
-                !actividadActiva) {
+        if (repository == null || !actividadActiva) {
             return;
         }
 
-        tvSinProgreso.setText(
-                "Cargando historial..."
-        );
-
+        tvSinProgreso.setText("Cargando historial...");
         tvSinProgreso.setVisibility(View.VISIBLE);
 
-        repository.obtenerPorUsuario(
-                usuarioId,
-                registros -> {
+        repository.obtenerTodos(registros -> {
 
-                    if (!actividadActiva ||
-                            isFinishing() ||
-                            isDestroyed()) {
-                        return;
-                    }
+            if (!actividadActiva || isFinishing() || isDestroyed()) {
+                return;
+            }
 
-                    if (registros == null) {
+            if (registros == null) {
 
-                        adapter.actualizar(null);
+                adapter.actualizar(null);
+                rvHistorial.setVisibility(View.GONE);
 
-                        rvHistorial.setVisibility(View.GONE);
+                tvSinProgreso.setText(
+                        "No se pudo cargar el historial. Inténtalo nuevamente."
+                );
 
-                        tvSinProgreso.setText(
-                                "No se pudo cargar el historial. Inténtalo nuevamente."
-                        );
+                tvSinProgreso.setVisibility(View.VISIBLE);
+                return;
+            }
 
-                        tvSinProgreso.setVisibility(
-                                View.VISIBLE
-                        );
+            adapter.actualizar(registros);
 
-                        return;
-                    }
+            boolean vacio = registros.isEmpty();
 
-                    adapter.actualizar(registros);
+            tvSinProgreso.setVisibility(
+                    vacio ? View.VISIBLE : View.GONE
+            );
 
-                    boolean vacio = registros.isEmpty();
+            rvHistorial.setVisibility(
+                    vacio ? View.GONE : View.VISIBLE
+            );
 
-                    tvSinProgreso.setVisibility(
-                            vacio ? View.VISIBLE : View.GONE
-                    );
-
-                    rvHistorial.setVisibility(
-                            vacio ? View.GONE : View.VISIBLE
-                    );
-
-                    if (vacio) {
-
-                        tvSinProgreso.setText(
-                                "Aún no tienes prácticas guardadas. Registra tu primera actividad."
-                        );
-                    }
-                }
-        );
+            if (vacio) {
+                tvSinProgreso.setText(
+                        "Aún no tienes prácticas guardadas. Registra tu primera actividad."
+                );
+            }
+        });
     }
 
     private void limpiarFormulario() {
 
         etUnidad.setText("");
-
         rgDificultad.clearCheck();
-
         checkRepetir.setChecked(false);
     }
 

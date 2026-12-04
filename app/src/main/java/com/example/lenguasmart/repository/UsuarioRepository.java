@@ -12,6 +12,7 @@ import com.example.lenguasmart.security.PasswordUtils;
 import java.security.GeneralSecurityException;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -51,6 +52,21 @@ public class UsuarioRepository {
         this.usuarioDao = usuarioDao;
         this.executor = Executors.newSingleThreadExecutor();
         this.mainHandler = new Handler(Looper.getMainLooper());
+    }
+
+    public void registrarUsuarioConId(
+            String nombre,
+            String correo,
+            RegistroCallback callback) {
+
+        String contrasenaTemporal = UUID.randomUUID().toString();
+
+        registrarUsuarioConId(
+                nombre,
+                correo,
+                contrasenaTemporal,
+                callback
+        );
     }
 
     public void registrarUsuarioConId(

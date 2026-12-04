@@ -23,16 +23,10 @@ public class UsuarioEntity {
     @ColumnInfo(name = "correo")
     private String correo;
 
-    @ColumnInfo(
-            name = "passwordHash",
-            defaultValue = "''"
-    )
+    @ColumnInfo(name = "passwordHash", defaultValue = "''")
     private String contrasenaHash;
 
-    @ColumnInfo(
-            name = "passwordSalt",
-            defaultValue = "''"
-    )
+    @ColumnInfo(name = "passwordSalt", defaultValue = "''")
     private String contrasenaSalt;
 
     public UsuarioEntity(
@@ -49,12 +43,7 @@ public class UsuarioEntity {
 
     @Ignore
     public UsuarioEntity(String nombre, String correo) {
-        this(
-                nombre,
-                correo,
-                "",
-                ""
-        );
+        this(nombre, correo, "", "");
     }
 
     public int getId() {
@@ -85,3 +74,15 @@ public class UsuarioEntity {
         return contrasenaHash;
     }
 
+    public void setContrasenaHash(String contrasenaHash) {
+        this.contrasenaHash = contrasenaHash;
+    }
+
+    public String getContrasenaSalt() {
+        return contrasenaSalt;
+    }
+
+    public void setContrasenaSalt(String contrasenaSalt) {
+        this.contrasenaSalt = contrasenaSalt;
+    }
+}
